@@ -1,0 +1,9 @@
+{
+  "name": "InventorySortingPlugin",
+  "version_number": "1.0.0",
+  "website_url": "",
+  "description": "Smart-sort: press a key (default V) while a chest is open to instantly move all matching item types from your inventory into it.",
+  "dependencies": [
+    "BepInEx-BepInExPack_Planet_Crafter-5.4.2105"
+  ]
+}

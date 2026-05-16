@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>InventorySortingPlugin</AssemblyName>
+    <RootNamespace>InventorySortingPlugin</RootNamespace>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <LangVersion>9</LangVersion>
+    <!-- Suppress warnings about missing XML docs and nullable ref analysis for game types -->
+    <NoWarn>CS1591;CS8618;CS0649</NoWarn>
+  </PropertyGroup>
+
+  <!--
+    Game / BepInEx reference paths.
+    Set PLANET_CRAFTERS_PATH in your environment (or edit this) to point at the game root,
+    e.g. C:\Program Files (x86)\Steam\steamapps\common\Planet Crafter
+  -->
+  <PropertyGroup>
+    <GamePath Condition="'$(PLANET_CRAFTERS_PATH)' != ''">$(PLANET_CRAFTERS_PATH)</GamePath>
+    <GamePath Condition="'$(GamePath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Planet Crafter</GamePath>
+    <BepInExPath>$(GamePath)\BepInEx</BepInExPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- BepInEx core -->
+    <Reference Include="BepInEx">
+      <HintPath>$(BepInExPath)\core\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(BepInExPath)\core\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- Unity engine -->
+    <Reference Include="UnityEngine">
+      <HintPath>$(GamePath)\Planet Crafter_Data\Managed\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(GamePath)\Planet Crafter_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(GamePath)\Planet Crafter_Data\Managed\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(GamePath)\Planet Crafter_Data\Managed\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+
+    <!-- Planet Crafter game assembly -->
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(GamePath)\Planet Crafter_Data\Managed\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
